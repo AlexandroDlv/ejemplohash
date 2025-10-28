@@ -1,0 +1,19 @@
+{% extends 'hashapp/base.html' %}
+{% block content %}
+<h2>Verificar Integridad de Archivo</h2>
+<form method='POST' enctype='multipart/form-data'>{% csrf_token %}
+Archivo: <input type='file' name='file' required><br>
+Hash esperado: <input type='text' name='expected_hash' required><br>
+Algoritmo:
+<select name='algorithm'>
+<option value='sha256'>SHA256</option>
+<option value='sha384'>SHA384</option>
+<option value='sha512'>SHA512</option>
+</select><br>
+<input type='submit' value='Verificar'>
+</form>
+{% if result is not None %}
+<p>Resultado: <b>{{ result|yesno:'Coincide,No coincide' }}</b></p>
+<p>Hash calculado: {{ computed }}</p>
+{% endif %}
+{% endblock %}
