@@ -1,29 +1,96 @@
 {% extends 'hashapp/base.html' %}
+{% block title %}Demo HMAC - HashApp{% endblock %}
+
 {% block content %}
-<h2>Demo de HMAC</h2>
-<form method='POST'>{% csrf_token %}
-    <label>Texto a firmar:</label>
-    <input type='text' name='text' required><br><br>
+<div class='card'>
+    <div class='card-header'>
+        <h2 class='card-title'>Demo de HMAC</h2>
+        <p class='card-subtitle'>Demuestra el funcionamiento de algoritmos HMAC para autenticación de mensajes</p>
+    </div>
 
-    <label>Algoritmo:</label>
-    <select name='algorithm'>
-        <option value='sha256' {% if algorithm == 'sha256' %}selected{% endif %}>SHA256</option>
-        <option value='sha384' {% if algorithm == 'sha384' %}selected{% endif %}>SHA384</option>
-        <option value='sha512' {% if algorithm == 'sha512' %}selected{% endif %}>SHA512</option>
-    </select><br><br>
+    <form method='POST'>
+        {% csrf_token %}
+        
+        <div class='form-group'>
+            <label for='text' class='form-label'>Texto a Firmar</label>
+            <input type='text' name='text' id='text' class='form-control' 
+                   placeholder='Ingresa el texto que quieres firmar' required>
+        </div>
 
-    <label>Clave opcional (hex o texto, deja vacío para generar aleatoria):</label>
-    <input type='text' name='key' value=''><br><br>
+        <div class='form-group'>
+            <label for='algorithm' class='form-label'>Algoritmo HMAC</label>
+            <select name='algorithm' id='algorithm' class='form-control form-select'>
+                <option value='sha256' {% if algorithm == 'sha256' %}selected{% endif %}>SHA256</option>
+                <option value='sha384' {% if algorithm == 'sha384' %}selected{% endif %}>SHA384</option>
+                <option value='sha512' {% if algorithm == 'sha512' %}selected{% endif %}>SHA512</option>
+            </select>
+        </div>
 
-    <input type='submit' value='Firmar'>
-</form>
+        <div class='form-group'>
+            <label for='key' class='form-label'>Clave (Opcional)</label>
+            <input type='text' name='key' id='key' class='form-control' 
+                   placeholder='Deja vacío para generar una clave aleatoria'>
+            <small class='text-muted'>Puedes ingresar texto o valores hexadecimales</small>
+        </div>
+
+        <button type='submit' class='btn btn-primary'>Generar Firma HMAC</button>
+    </form>
+</div>
 
 {% if sig %}
-<hr>
-<p><b>Texto:</b> {{ text }}</p>
-<p><b>Algoritmo:</b> {{ algorithm|upper }}</p>
-<p><b>Firma generada:</b> {{ sig }}</p>
-<p><b>Clave usada (hex):</b> {{ key_hex }}</p>
-<p><b>Verificación:</b> {{ verify|yesno:'Válida,Inválida' }}</p>
+<div class='result-card'>
+    <h3 class='result-title'>Resultado de la Firma HMAC</h3>
+    
+    <div class='form-group'>
+        <label class='form-label'>Texto firmado:</label>
+        <div class='result-content'>{{ text }}</div>
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Algoritmo utilizado:</label>
+        <div class='result-content'>{{ algorithm|upper }}</div>
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Firma HMAC generada:</label>
+        <div class='result-content'>{{ sig }}</div>
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Clave utilizada (hexadecimal):</label>
+        <div class='result-content'>{{ key_hex }}</div>
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Estado de la verificación:</label>
+        {% if verify %}
+            <div class='alert alert-success'>
+                <strong>✅ Verificación válida</strong> - La firma se verificó correctamente
+            </div>
+        {% else %}
+            <div class='alert alert-error'>
+                <strong>❌ Verificación inválida</strong> - Error en la verificación
+            </div>
+        {% endif %}
+    </div>
+</div>
 {% endif %}
+
+<div class='card mt-4'>
+    <h3 class='card-title'>¿Qué es HMAC?</h3>
+    <div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;'>
+        <div>
+            <h4 style='color: var(--primary-blue); margin-bottom: 0.5rem;'>🔐 Autenticación</h4>
+            <p class='text-muted'>HMAC permite verificar que un mensaje no ha sido modificado y proviene de una fuente confiable.</p>
+        </div>
+        <div>
+            <h4 style='color: var(--primary-blue); margin-bottom: 0.5rem;'>🔑 Clave Secreta</h4>
+            <p class='text-muted'>Utiliza una clave secreta compartida entre el emisor y receptor para generar la firma.</p>
+        </div>
+        <div>
+            <h4 style='color: var(--primary-blue); margin-bottom: 0.5rem;'>⚡ Algoritmos</h4>
+            <p class='text-muted'>Soporta SHA256, SHA384 y SHA512 para diferentes niveles de seguridad.</p>
+        </div>
+    </div>
+</div>
 {% endblock %}

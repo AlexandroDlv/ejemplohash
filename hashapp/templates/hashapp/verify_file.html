@@ -1,19 +1,71 @@
 {% extends 'hashapp/base.html' %}
+{% block title %}Verificar Archivo - HashApp{% endblock %}
+
 {% block content %}
-<h2>Verificar Integridad de Archivo</h2>
-<form method='POST' enctype='multipart/form-data'>{% csrf_token %}
-Archivo: <input type='file' name='file' required><br>
-Hash esperado: <input type='text' name='expected_hash' required><br>
-Algoritmo:
-<select name='algorithm'>
-<option value='sha256'>SHA256</option>
-<option value='sha384'>SHA384</option>
-<option value='sha512'>SHA512</option>
-</select><br>
-<input type='submit' value='Verificar'>
-</form>
+<div class='card'>
+    <div class='card-header'>
+        <h2 class='card-title'>Verificar Integridad de Archivo</h2>
+        <p class='card-subtitle'>Verifica si un archivo no ha sido modificado comparando su hash</p>
+    </div>
+
+    <form method='POST' enctype='multipart/form-data'>
+        {% csrf_token %}
+        
+        <div class='form-group'>
+            <label for='file' class='form-label'>Seleccionar Archivo</label>
+            <input type='file' name='file' id='file' class='form-control' required>
+        </div>
+
+        <div class='form-group'>
+            <label for='expected_hash' class='form-label'>Hash Esperado</label>
+            <input type='text' name='expected_hash' id='expected_hash' class='form-control' 
+                   placeholder='Pega aquí el hash que quieres verificar' required>
+        </div>
+
+        <div class='form-group'>
+            <label for='algorithm' class='form-label'>Algoritmo de Hash</label>
+            <select name='algorithm' id='algorithm' class='form-control form-select'>
+                <option value='sha256'>SHA256</option>
+                <option value='sha384'>SHA384</option>
+                <option value='sha512'>SHA512</option>
+            </select>
+        </div>
+
+        <button type='submit' class='btn btn-primary'>Verificar Integridad</button>
+    </form>
+</div>
+
 {% if result is not None %}
-<p>Resultado: <b>{{ result|yesno:'Coincide,No coincide' }}</b></p>
-<p>Hash calculado: {{ computed }}</p>
+<div class='result-card'>
+    <h3 class='result-title'>Resultado de la Verificación</h3>
+    
+    <div class='form-group'>
+        <label class='form-label'>Estado de la verificación:</label>
+        {% if result %}
+            <div class='alert alert-success'>
+                <strong>✅ Coincide</strong> - El archivo no ha sido modificado
+            </div>
+        {% else %}
+            <div class='alert alert-error'>
+                <strong>❌ No coincide</strong> - El archivo ha sido modificado o el hash es incorrecto
+            </div>
+        {% endif %}
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Hash calculado del archivo:</label>
+        <div class='result-content'>{{ computed }}</div>
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Hash esperado:</label>
+        <div class='result-content'>{{ expected }}</div>
+    </div>
+
+    <div class='form-group'>
+        <label class='form-label'>Algoritmo utilizado:</label>
+        <div class='result-content'>{{ algorithm|upper }}</div>
+    </div>
+</div>
 {% endif %}
 {% endblock %}

@@ -1,17 +1,33 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang='es'>
-<head><meta charset='UTF-8'><title>Hash App</title></head>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>{% block title %}HashApp - Aplicación de Hashes{% endblock %}</title>
+    <link rel='stylesheet' href='{% static "hashapp/css/style.css" %}'>
+</head>
 <body>
-<h1>Aplicación de Hashes</h1>
-<nav>
-  <a href='/'>Inicio</a> |
-  <a href='/file-hash/'>Hash de archivo</a> |
-  <a href='/verify-file/'>Verificar archivo</a> |
-  <a href='/password-create/'>Crear contraseña</a> |
-  <a href='/password-verify/'>Verificar contraseña</a> |
-  <a href='/hmac-demo/'>Demo HMAC</a>
-</nav>
-<hr>
-{% block content %}{% endblock %}
+    <header class='header'>
+        <div class='container'>
+            <nav class='navbar'>
+                <a href='/' class='navbar-brand'>HashApp</a>
+                <div class='navbar-nav'>
+                    <a href='/' class='nav-link'>Inicio</a>
+                    <a href='/file-hash/' class='nav-link'>Hash de Archivo</a>
+                    <a href='/verify-file/' class='nav-link'>Verificar Archivo</a>
+                    <a href='/password-create/' class='nav-link'>Crear Contraseña</a>
+                    <a href='/password-verify/' class='nav-link'>Verificar Contraseña</a>
+                    <a href='/hmac-demo/' class='nav-link'>Demo HMAC</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class='main-content'>
+        <div class='container'>
+            {% block content %}{% endblock %}
+        </div>
+    </main>
 </body>
 </html>

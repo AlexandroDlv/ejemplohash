@@ -1,4 +1,84 @@
 {% extends 'hashapp/base.html' %}
+{% block title %}Inicio - HashApp{% endblock %}
+
 {% block content %}
-<p>Ejemplo de aplicación de hashesssss.</p>
+<div class='card'>
+    <div class='card-header text-center'>
+        <h1 class='card-title'>HashApp</h1>
+        <p class='card-subtitle'>Aplicación profesional para el manejo seguro de hashes y contraseñas</p>
+    </div>
+    
+    <p class='text-center text-muted mb-4'>
+        Herramienta completa para generar hashes de archivos, verificar integridad, 
+        crear contraseñas seguras y demostrar algoritmos HMAC.
+    </p>
+</div>
+
+<div class='cards-grid'>
+    <a href='/file-hash/' class='card-feature'>
+        <div class='card-feature-icon'>📁</div>
+        <h3 class='card-feature-title'>Hash de Archivo</h3>
+        <p class='card-feature-description'>
+            Calcula el hash SHA256, SHA384 o SHA512 de cualquier archivo para verificar su integridad.
+        </p>
+    </a>
+
+    <a href='/verify-file/' class='card-feature'>
+        <div class='card-feature-icon'>✅</div>
+        <h3 class='card-feature-title'>Verificar Archivo</h3>
+        <p class='card-feature-description'>
+            Verifica la integridad de un archivo comparando su hash con el valor esperado.
+        </p>
+    </a>
+
+    <a href='/password-create/' class='card-feature'>
+        <div class='card-feature-icon'>🔐</div>
+        <h3 class='card-feature-title'>Crear Contraseña</h3>
+        <p class='card-feature-description'>
+            Crea contraseñas seguras usando algoritmos bcrypt, SHA256-crypt o PBKDF2.
+        </p>
+    </a>
+
+    <a href='/password-verify/' class='card-feature'>
+        <div class='card-feature-icon'>🔍</div>
+        <h3 class='card-feature-title'>Verificar Contraseña</h3>
+        <p class='card-feature-description'>
+            Verifica si una contraseña coincide con el hash almacenado en la base de datos.
+        </p>
+    </a>
+
+    <a href='/hmac-demo/' class='card-feature'>
+        <div class='card-feature-icon'>🔑</div>
+        <h3 class='card-feature-title'>Demo HMAC</h3>
+        <p class='card-feature-description'>
+            Demuestra el funcionamiento de algoritmos HMAC para autenticación de mensajes.
+        </p>
+    </a>
+
+    <div class='card-feature'>
+        <div class='card-feature-icon'>🛡️</div>
+        <h3 class='card-feature-title'>Seguridad</h3>
+        <p class='card-feature-description'>
+            Todas las operaciones utilizan algoritmos criptográficos seguros y estándares de la industria.
+        </p>
+    </div>
+</div>
+
+<div class='card mt-4'>
+    <h3 class='card-title'>Características de Seguridad</h3>
+    <div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;'>
+        <div>
+            <h4 style='color: var(--primary-blue); margin-bottom: 0.5rem;'>🔒 Algoritmos Seguros</h4>
+            <p class='text-muted'>bcrypt, SHA256-crypt, PBKDF2, HMAC</p>
+        </div>
+        <div>
+            <h4 style='color: var(--primary-blue); margin-bottom: 0.5rem;'>⚡ Rendimiento</h4>
+            <p class='text-muted'>Optimizado para procesamiento rápido y eficiente</p>
+        </div>
+        <div>
+            <h4 style='color: var(--primary-blue); margin-bottom: 0.5rem;'>🎯 Precisión</h4>
+            <p class='text-muted'>Verificación exacta de integridad y autenticidad</p>
+        </div>
+    </div>
+</div>
 {% endblock %}

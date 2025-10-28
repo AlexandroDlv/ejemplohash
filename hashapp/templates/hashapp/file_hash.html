@@ -1,17 +1,48 @@
 {% extends 'hashapp/base.html' %}
+{% block title %}Hash de Archivo - HashApp{% endblock %}
+
 {% block content %}
-<h2>Hash de Archivo</h2>
-<form method='POST' enctype='multipart/form-data'>{% csrf_token %}
-Archivo: <input type='file' name='file' required><br>
-Algoritmo:
-<select name='algorithm'>
-<option value='sha256'>SHA256</option>
-<option value='sha384'>SHA384</option>
-<option value='sha512'>SHA512</option>
-</select><br>
-<input type='submit' value='Calcular'>
-</form>
+<div class='card'>
+    <div class='card-header'>
+        <h2 class='card-title'>Hash de Archivo</h2>
+        <p class='card-subtitle'>Calcula el hash de cualquier archivo usando algoritmos seguros</p>
+    </div>
+
+    <form method='POST' enctype='multipart/form-data'>
+        {% csrf_token %}
+        
+        <div class='form-group'>
+            <label for='file' class='form-label'>Seleccionar Archivo</label>
+            <input type='file' name='file' id='file' class='form-control' required>
+        </div>
+
+        <div class='form-group'>
+            <label for='algorithm' class='form-label'>Algoritmo de Hash</label>
+            <select name='algorithm' id='algorithm' class='form-control form-select'>
+                <option value='sha256'>SHA256</option>
+                <option value='sha384'>SHA384</option>
+                <option value='sha512'>SHA512</option>
+            </select>
+        </div>
+
+        <button type='submit' class='btn btn-primary'>Calcular Hash</button>
+    </form>
+</div>
+
 {% if digest %}
-<p><b>{{ algorithm }}</b> digest: {{ digest }}</p>
+<div class='result-card'>
+    <h3 class='result-title'>Resultado del Hash</h3>
+    <div class='form-group'>
+        <label class='form-label'>Algoritmo utilizado:</label>
+        <div class='result-content'>{{ algorithm|upper }}</div>
+    </div>
+    <div class='form-group'>
+        <label class='form-label'>Hash calculado:</label>
+        <div class='result-content'>{{ digest }}</div>
+    </div>
+    <div class='alert alert-info'>
+        <strong>💡 Consejo:</strong> Guarda este hash para verificar la integridad del archivo más tarde.
+    </div>
+</div>
 {% endif %}
 {% endblock %}
